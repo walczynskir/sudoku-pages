@@ -1,0 +1,105 @@
+/* Ukraina: blue and yellow accents with a quiet white puzzle surface. */
+:root[data-theme="ukraine"]{--bg:var(--palette-bg);--ink:var(--palette-ink);--muted:var(--palette-muted);--green:var(--palette-accent);--line:var(--palette-line);--accent:var(--palette-wash);--paper:var(--palette-paper);--ukraine-orange:var(--palette-accent);--ukraine-amber:var(--palette-accent)}
+[data-theme="ukraine"] body{background:var(--palette-bg);color:var(--palette-ink)}
+[data-theme="ukraine"] header:where(:not([data-gc-game-header], .gc-game-header)){background:var(--palette-accent);border:0;border-radius:0 0 26px 26px;padding-block:20px;box-shadow:0 8px 24px #0755a108}
+[data-theme="ukraine"] .brand,[data-theme="ukraine"] .logo,[data-theme="ukraine"] .header-text-size:where(:not(.gc-game-header *)){color:var(--palette-ink)}
+[data-theme="ukraine"] .forma-preview{color:var(--palette-ink);border-color:#0755a133}
+[data-theme="ukraine"] .header-preferences select:where(:not(.gc-game-header *)){background:var(--palette-paper);color:var(--palette-ink);border-color:#fff;border-radius:12px;font-weight:600}
+[data-theme="ukraine"] .header-text-size input:where(:not(.gc-game-header *)){accent-color:var(--palette-accent)}
+[data-theme="ukraine"] .workspace{grid-template-columns:minmax(0,560px) minmax(250px,300px);gap:24px}
+[data-theme="ukraine"] .board-panel{background:var(--palette-paper);border:1px solid var(--palette-line);box-shadow:0 8px 26px #102c4a05}
+[data-theme="ukraine"] button:not(.cell){background:var(--palette-paper);color:var(--palette-ink);font-weight:600}
+[data-theme="ukraine"] button.primary{background:var(--palette-accent);color:var(--palette-ink);border-color:var(--palette-accent)}
+[data-theme="ukraine"] .secondary{background:#f0f3f6;border-color:#c8d4df;color:var(--palette-ink)}
+[data-theme="ukraine"] .quick-toolbar{border:0;padding-bottom:0;margin-bottom:16px;gap:5px}
+[data-theme="ukraine"] .quick-toolbar>button,[data-theme="ukraine"] .quick-toolbar summary{background:transparent;color:var(--palette-ink)}
+[data-theme="ukraine"] .quick-toolbar #open-library{background:var(--palette-accent);color:var(--palette-ink);border-color:var(--palette-accent);font-weight:700}
+[data-theme="ukraine"] .quick-toolbar .toolbar-save{background:transparent;color:var(--palette-ink)}
+[data-theme="ukraine"] .quick-toolbar>button:hover,[data-theme="ukraine"] .quick-toolbar summary:hover,[data-theme="ukraine"] .toolbar-menu[open] summary{background:var(--palette-wash)}
+[data-theme="ukraine"] .quick-toolbar #open-library:hover{background:#345574}
+[data-theme="ukraine"] .toolbar-dropdown{background:var(--palette-paper);border-color:#c8d4df;box-shadow:0 8px 22px #102c4a18}
+[data-theme="ukraine"] .toolbar-dropdown button{background:transparent;color:var(--palette-ink)}
+[data-theme="ukraine"] .toolbar-dropdown button:hover{background:#edf2f7}
+[data-theme="ukraine"] .board-top{margin-bottom:10px;color:var(--palette-muted)}
+[data-theme="ukraine"] #board-state{background:#edf2f7;color:var(--palette-accent);padding:4px 9px;border-radius:999px;font-weight:600}
+[data-theme="ukraine"] .board{background:var(--palette-paper);border-color:var(--palette-ink);box-shadow:none}
+[data-theme="ukraine"] .cell{--cell-paper:var(--palette-paper);background:var(--cell-paper);color:var(--palette-ink);border-color:#d4dce4}
+[data-theme="ukraine"] .cell:nth-child(3n){border-right-color:var(--palette-ink)}
+[data-theme="ukraine"] .cell:nth-child(n+19):nth-child(-n+27),[data-theme="ukraine"] .cell:nth-child(n+46):nth-child(-n+54){border-bottom-color:var(--palette-ink)}
+[data-theme="ukraine"] .cell.peer{background:#f3f4f5}
+[data-theme="ukraine"] .cell.same{background:#e0e7ef}
+[data-theme="ukraine"] .cell.selected{background:#e8e6df;box-shadow:inset 0 0 0 3px var(--palette-ink)}
+[data-theme="ukraine"] .notes{color:#526477}
+[data-theme="ukraine"] .cell.hint-source,[data-theme="ukraine"] .cell.hint-color-a{background:#d9edff;box-shadow:inset 0 0 0 2px #2071a9}
+[data-theme="ukraine"] .cell.hint-color-b{background:#efddfa;outline:2px dashed #7a3199;outline-offset:-3px;box-shadow:none}
+[data-theme="ukraine"] .cell.hint-target{background:#ffedcc;box-shadow:inset 0 0 0 3px #a35a05}
+[data-theme="ukraine"] .cell.conflict{background:#ffe4df;color:#a22618}
+[data-theme="ukraine"] .cell.selected.conflict,[data-theme="ukraine"] .cell.hint-source.selected,[data-theme="ukraine"] .cell.hint-color-a.selected,[data-theme="ukraine"] .cell.hint-color-b.selected{box-shadow:inset 0 0 0 3px var(--palette-ink)}
+[data-theme="ukraine"] .cell.selected.hint-target{outline-color:var(--palette-ink)}
+[data-theme="ukraine"] .cell.hint-color-a.hint-target{background:#d9edff}
+[data-theme="ukraine"] .cell.hint-color-b.hint-target{background:#efddfa}
+[data-theme="ukraine"] .blue{background:var(--palette-ink)}
+[data-theme="ukraine"] .board-bottom,[data-theme="ukraine"] .help,[data-theme="ukraine"] .text-button,[data-theme="ukraine"] #status,[data-theme="ukraine"] .studio-help,[data-theme="ukraine"] .library-context #library-current,[data-theme="ukraine"] footer{color:var(--palette-muted)}
+[data-theme="ukraine"] .card{background:var(--palette-paper);border:1px solid var(--palette-line);border-radius:24px;padding:18px;margin-bottom:16px;box-shadow:0 8px 26px #102c4a04}
+[data-theme="ukraine"] .segmented{background:#edf1f5}
+[data-theme="ukraine"] .segmented button{background:transparent;color:var(--palette-muted)}
+[data-theme="ukraine"] .segmented .active{background:var(--palette-accent);color:var(--palette-ink);box-shadow:none;font-weight:700}
+[data-theme="ukraine"] .keypad button{background:var(--palette-paper);color:var(--palette-ink);border-color:#c8d4df;box-shadow:0 2px 0 #e2e8ee;font-weight:600}
+[data-theme="ukraine"] .keypad button:hover{background:#edf2f7;border-color:var(--palette-accent)}
+[data-theme="ukraine"] .keypad button.digit-complete:disabled{background:#edf0f2;color:#637487;border-color:#d4dce4;box-shadow:none}
+[data-theme="ukraine"] .keypad button.digit-complete::after{color:#637487}
+[data-theme="ukraine"] .divider{background:var(--palette-line)}
+[data-theme="ukraine"] #hint-guide{background:#f3f6f9;border-color:var(--palette-line)}
+[data-theme="ukraine"] .hint-card h2{color:var(--palette-ink)}
+[data-theme="ukraine"] .import-actions button,[data-theme="ukraine"] .camera-button,[data-theme="ukraine"] .export-button{background:#f0f3f6;color:var(--palette-ink);border-color:#c8d4df}
+[data-theme="ukraine"] .restart-button,[data-theme="ukraine"] .reset{background:transparent;color:var(--palette-muted)}
+[data-theme="ukraine"] .solved-banner{background:var(--palette-wash);color:var(--palette-ink);border-color:#8ca7bf}
+[data-theme="ukraine"] .board.solved{border-color:var(--palette-ink);box-shadow:none}
+[data-theme="ukraine"] dialog{background:var(--palette-paper);color:var(--palette-ink);border-color:var(--palette-line);border-radius:26px}
+[data-theme="ukraine"] dialog::backdrop{background:#102c4a70}
+[data-theme="ukraine"] dialog:not(.gc-dialog-window) h2{color:var(--palette-accent)}
+[data-theme="ukraine"] .library-credit,[data-theme="ukraine"] footer{border-color:var(--palette-line)}
+[data-theme="ukraine"] textarea,[data-theme="ukraine"] #review-grid input,[data-theme="ukraine"] #camera-choice{background:var(--palette-paper);color:var(--palette-ink);border-color:#c8d4df}
+[data-theme="ukraine"] #review-grid input.ocr-uncertain{background:#ffedcc;border-color:#a35a05}
+[data-theme="ukraine"] .error{color:#a22618}
+[data-theme="ukraine"] .sliders input,[data-theme="ukraine"] .library-notes-label input{accent-color:var(--palette-accent)}
+[data-theme="ukraine"] button:focus-visible,[data-theme="ukraine"] a:focus-visible,[data-theme="ukraine"] summary:focus-visible,[data-theme="ukraine"] select:focus-visible{outline-color:var(--palette-accent)}
+[data-theme="ukraine"] .credits-page section{background:var(--palette-paper);border-color:var(--palette-line);border-radius:20px;padding:20px}
+@media(max-width:640px){
+ [data-theme="ukraine"] header{padding:12px 14px;border-radius:0 0 22px 22px}
+ [data-theme="ukraine"] .quick-toolbar{grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:10px;gap:2px}
+ [data-theme="ukraine"] .quick-toolbar .toolbar-action,[data-theme="ukraine"] .quick-toolbar summary{padding-inline:1px}
+ html[lang="pl"][data-theme="ukraine"]:not([data-text-size="large"]) .quick-toolbar>button>span:last-child,
+ html[lang="pl"][data-theme="ukraine"]:not([data-text-size="large"]) .quick-toolbar summary>span:last-child{white-space:nowrap;font-size:10px;letter-spacing:-.15px}
+ [data-theme="ukraine"] .card{border-radius:20px;padding:14px}
+ [data-theme="ukraine"] .board-top{margin-bottom:8px;font-size:10px}
+ [data-theme="ukraine"] #board-state{font-size:9px;padding:3px 7px}
+ [data-theme="ukraine"] #mobile-entry-slot{margin-top:10px}
+ [data-theme="ukraine"] #entry-controls{margin-top:0}
+ [data-theme="ukraine"] .solved-banner{margin-top:12px}
+ [data-theme="ukraine"][data-text-size="large"] .quick-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}
+ [data-theme="ukraine"][data-text-size="large"] .card{padding:16px}
+}
+@media(max-width:360px){[data-theme="ukraine"] .quick-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+[data-theme="ukraine"] header:where(:not([data-gc-game-header], .gc-game-header)){background:var(--palette-paper);border-bottom:1px solid var(--palette-line);box-shadow:none}
+[data-theme="ukraine"] button.primary,[data-theme="ukraine"] .quick-toolbar #open-library,[data-theme="ukraine"] .segmented .active{color:#fff}
+[data-theme="ukraine"] .board-panel,[data-theme="ukraine"] .card{box-shadow:none}
+
+[data-theme="ukraine"] header:where(:not([data-gc-game-header], .gc-game-header)){background:var(--palette-accent);border-bottom:8px solid var(--palette-primary-bg)}
+[data-theme="ukraine"] .cell.selected{background:#ffe66b;box-shadow:inset 0 0 0 2px #775600}
+[data-theme="ukraine"] .cell.hint-source{background:#d9ecff;box-shadow:inset 0 0 0 2px #1765ad}
+[data-theme="ukraine"] .solved-banner{background:var(--palette-wash);border-color:var(--palette-accent);color:var(--palette-ink)}
+[data-theme="ukraine"] .board.solved{border-color:var(--palette-accent);box-shadow:0 0 0 3px var(--palette-primary-bg)}
+
+[data-theme="ukraine"] .quick-toolbar>button,[data-theme="ukraine"] .quick-toolbar summary{white-space:normal;overflow-wrap:anywhere;min-width:0;padding-inline:5px}
+
+/* Flag colours belong to navigation and actions; the puzzle stays neutral. */
+[data-theme="ukraine"] header:where(:not([data-gc-game-header], .gc-game-header)) :is(.brand,.logo,.header-text-size,.local,.forma-preview){color:#fff}
+[data-theme="ukraine"] header:where(:not([data-gc-game-header], .gc-game-header)) .header-text-size input{accent-color:var(--palette-primary-bg)}
+[data-theme="ukraine"] button.primary,[data-theme="ukraine"] .quick-toolbar #open-library,[data-theme="ukraine"] .segmented .active{background:var(--palette-primary-bg);border-color:var(--palette-primary-border);color:var(--palette-ink)}
+[data-theme="ukraine"] button.primary:hover,[data-theme="ukraine"] .quick-toolbar #open-library:hover{background:#ffe66b}
+[data-theme="ukraine"] :is(.goal-meter,.collection-meter,.collection-launch-meter,.badge-card progress){accent-color:var(--palette-primary-bg)}
+[data-theme="ukraine"] progress::-webkit-progress-value{background:var(--palette-primary-bg)}
+[data-theme="ukraine"] progress::-moz-progress-bar{background:var(--palette-primary-bg)}
+[data-theme="ukraine"] header:where(:not([data-gc-game-header], .gc-game-header)) :is(button,select):focus-visible{outline-color:var(--palette-primary-bg)}

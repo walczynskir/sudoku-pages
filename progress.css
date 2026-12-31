@@ -1,0 +1,92 @@
+#progress-dialog .progress-total{font-size:16px;font-weight:600;line-height:1.5;margin:16px 0 10px;color:var(--ink)}
+.progress-stats{display:grid;gap:0;padding:0;border:0;border-radius:0;font-size:14px;font-weight:400;line-height:1.5}
+.progress-stats>div{padding:8px 0;border-bottom:1px solid var(--line)}
+.progress-badges{list-style:none;padding:0;line-height:2}
+.progress-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.progress-calendar span{padding:8px 3px;text-align:center;border:1px solid var(--line);border-radius:6px;font-size:12px}
+.progress-calendar .day-done{background:var(--green);color:white;font-weight:bold}
+html[data-theme] #my-progress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px;width:100%;max-width:100%;padding:10px 14px;text-align:start;white-space:normal;}
+.goal-settings{display:grid;gap:10px}.goal-settings label{font-weight:bold}.goal-settings select{width:100%;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.goal-summary{font-weight:600;line-height:1.5;margin:0}
+:is(.progress-details,.completed-history){border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+:is(.progress-details,.completed-history)>summary{font-weight:600;cursor:pointer;padding-block:8px}
+
+.completed-history>summary{min-block-size:44px}
+.completed-history__filter{min-inline-size:0;margin:8px 0;padding:0;border:0}
+.completed-history__filter legend{padding:0;margin-block-end:6px}
+.completed-history__choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.completed-history__all{grid-column:1/-1}
+.completed-history__choices label{
+  display:flex;
+  align-items:center;
+  gap:.35em;
+  min-block-size:44px;
+  padding:.35em .5em;
+  border:1px solid var(--gc-dialog-button-line);
+  border-radius:var(--palette-control-radius);
+  cursor:pointer;
+  overflow-wrap:anywhere;
+}
+.completed-history__choices label:has(input:checked){
+  border-color:var(--gc-dialog-button-accent);
+  background:var(--gc-dialog-button-wash);
+  font-weight:650;
+}
+.completed-history__choices label:focus-within{
+  outline:2px solid var(--gc-dialog-button-ink);
+  outline-offset:2px;
+}
+.completed-history__choices input{flex:none;margin:0;accent-color:var(--gc-dialog-button-primary)}
+@media(min-width:560px){
+  .completed-history__choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.completed-history__list{list-style:none;padding:0;margin:0}
+.completed-history__list li{display:grid;justify-items:start;gap:8px;padding-block:12px;border-block-end:1px solid var(--line)}
+.completed-history__list bdi{overflow-wrap:anywhere}
+.completed-history__list dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;inline-size:100%;margin:0}
+.completed-history__list dd{margin:0;text-align:end}
+.completed-history__list p{margin:0}
+.completed-history > button{margin-block:12px}
+
+.collection-card,.reward-card{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:12px}
+.collection-card h3,.reward-card h3{margin:0 0 10px}.collection-meter{width:100%;height:12px;accent-color:var(--green)}
+.goal-settings input{width:100%;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+
+.badge-album{margin-block:20px}.badge-album-count{font-weight:700}.badge-groups h4{margin:20px 0 10px}
+.badge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0}
+.badge-card{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:14px 10px;border:1px dashed var(--muted);border-radius:12px;background:var(--bg);color:var(--ink)}
+.badge-card strong{font-size:13px}.badge-card p{font-size:11px;line-height:1.5;margin:0}.badge-card small{font-size:10px}.badge-card progress{width:100%;height:6px;accent-color:var(--green)}
+.badge-emblem{display:grid;place-items:center;width:54px;height:60px;clip-path:polygon(50% 0,95% 20%,95% 75%,50% 100%,5% 75%,5% 20%);background:#e3e4e8;color:#4c5361;font:bold 25px/1 Arial}
+.badge-card.earned{border:1px solid var(--line);background:#fff}.badge-card.earned[data-group="Setki"] .badge-emblem{background:#ffda78;color:#533500}.badge-card.earned[data-group="Regularność"] .badge-emblem{background:#aee1ce;color:#184c3c}.badge-card.earned[data-group="Odkrywca poziomów"] .badge-emblem{background:#70519c;color:#fff}
+.badge-state{font-weight:bold}.badge-toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:1000;max-width:min(420px,calc(100vw - 24px));padding:12px 18px;margin:0;background:var(--bg);color:var(--ink);border:2px solid var(--green);border-radius:12px;box-shadow:0 4px 18px #0002;pointer-events:none;font-size:13px}
+html[data-theme="contrast"] .badge-card,html[data-theme="contrast"] .badge-emblem{background:#fff!important;color:#000!important;border:2px solid #000;clip-path:none}
+@media(max-width:360px){.badge-card{padding:10px 7px}.badge-card strong{font-size:12px}}
+
+/* Keep the complete progress panel in one UI font, including native details. */
+:root{--progress-font:Arial,Helvetica,sans-serif}
+[data-theme="sage"],[data-theme="ink"]{--progress-font:'DM Sans',Arial,sans-serif}
+.gc-progress-overview__body{font-family:var(--progress-font);font-variant-numeric:tabular-nums}
+#progress-dialog .gc-progress-overview__body :where(*){font-family:inherit}
+.progress-calendar b{font-size:11px;text-align:center;min-width:0;overflow-wrap:anywhere}
+html[data-text-size="large"] #progress-dialog :is(.help,.badge-card p,.badge-card small){font-size:14px}
+html[data-text-size="large"] #progress-dialog .badge-card strong{font-size:16px}
+
+html[data-text-size="large"] #progress-dialog :is(.progress-total,.progress-stats){font-size:18px}
+
+.progress-launch-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  font: 600 .8125em/1.25 var(--progress-font);
+}
+.progress-launch-label > span { overflow-wrap: anywhere; }
+.progress-launch-label bdi { flex: none; }
+#my-progress progress { width: 100%; height: 6px; accent-color: var(--green); }
+#my-progress .goal-title { grid-area: 2 / 1; }
+#my-progress .collection-launch-title { grid-area: 2 / 2; }
+#my-progress .goal-meter { grid-area: 3 / 1; }
+#my-progress .collection-launch-meter { grid-area: 3 / 2; }
+@media (max-width: 640px) {
+  html[data-theme] #my-progress { padding: 8px 10px; column-gap: 10px; }
+}

@@ -1,0 +1,13 @@
+#play-launch {
+  direction: ltr;
+  min-inline-size: 0;
+  overflow: visible;
+}
+#play-launch button:disabled { opacity: .45; }
+html[data-theme] .quick-toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html[data-theme] .sudoku-fullscreen #play-launch {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 0;
+  margin-inline: 0;
+}

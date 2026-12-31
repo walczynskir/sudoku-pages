@@ -1,0 +1,156 @@
+/* Map the shared colors onto Sudoku. Board feedback belongs to Sudoku. */
+:root:is([data-theme="copper"], [data-theme="night-sky"]) {
+  --bg: var(--palette-bg);
+  --ink: var(--palette-ink);
+  --muted: var(--palette-muted);
+  --line: var(--palette-line);
+  --green: var(--palette-accent);
+  --accent: var(--palette-wash);
+  --hint-a-bg: #dceefb;
+  --hint-a-ink: #15537d;
+  --hint-b-bg: #f0e2fa;
+  --hint-b-ink: #71358c;
+  --hint-target-bg: #fff1ca;
+  --hint-target-ink: #855108;
+  --error-bg: #ffe3df;
+  --error-ink: #9c2d22;
+  --selection: var(--ink);
+  --block-line: var(--ink);
+}
+:root[data-theme="night-sky"] {
+  color-scheme: dark;
+  --hint-a-bg: #183e57;
+  --hint-a-ink: #91daff;
+  --hint-b-bg: #4b315d;
+  --hint-b-ink: #edbdff;
+  --hint-target-bg: #53401f;
+  --hint-target-ink: #ffd47e;
+  --error-bg: #532a36;
+  --error-ink: #ffb4ba;
+  --selection: #ffffff;
+  --block-line: #a0adcf;
+}
+:is([data-theme="copper"], [data-theme="night-sky"]) {
+  & :is(.card, dialog, .toolbar-dropdown, .credits-page section) {
+    background: var(--palette-paper);
+    border-color: var(--line);
+  }
+  & :is(.quick-toolbar, .segmented, .solved-banner, #board-state, #hint-guide) {
+    background: var(--accent);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  & :is(button:not(.cell), summary, select, textarea, input[type="number"]):where(:not(.gc-game-header *, .gc-game-toolbar *)) {
+    background-color: var(--palette-paper);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  & #review-grid input { background: var(--palette-paper); color: var(--ink); border-color: var(--line); }
+  & button:where(:not(.cell)) {
+    border-radius: var(--palette-control-radius);
+  }
+  & :is(button.primary, .toolbar-save, .segmented .active) {
+    background: var(--palette-primary-bg);
+    color: var(--palette-primary-ink);
+    border-color: var(--palette-primary-bg);
+  }
+  & .badge-card.earned { background: var(--palette-paper); }
+  & #review-grid input.ocr-uncertain { background: var(--hint-target-bg); box-shadow: inset 0 0 0 2px var(--hint-target-ink); }
+  & :is(.help, .eyebrow, .brand-sub, .board-bottom, #status, .notes, footer) { color: var(--muted); }
+  & :is(.error, .cell.conflict) { color: var(--error-ink); }
+  & :is(button, a, summary, select, input):focus-visible { outline-color: var(--green); }
+  & .board, & .board.solved { border-color: var(--block-line); box-shadow: none; }
+  & .cell { --cell-paper:var(--palette-paper);background: var(--cell-paper); border-color: var(--line); color: var(--ink); }
+  & .cell:nth-child(3n) { border-right-color: var(--block-line); }
+  & .cell:is(:nth-child(n+19):nth-child(-n+27), :nth-child(n+46):nth-child(-n+54)) {
+    border-bottom-color: var(--block-line);
+  }
+  & .cell.peer { background: var(--bg); }
+  & .cell.same { background: var(--accent); }
+  & .cell.selected { background: var(--accent); box-shadow: none; }
+  & .cell:is(.conflict, .wrong-entry) { background: var(--error-bg); color: var(--error-ink); }
+  & .cell.wrong-entry::after { color: var(--error-ink); }
+  & .cell:is(.hint-source, .hint-color-a) {
+    background: var(--hint-a-bg);
+    box-shadow: inset 0 0 0 2px var(--hint-a-ink);
+  }
+  & .cell.hint-color-b {
+    background: var(--hint-b-bg);
+    outline: 2px dashed var(--hint-b-ink);
+    outline-offset: -3px;
+  }
+  & .cell.hint-target { box-shadow: inset 0 0 0 2px var(--hint-target-ink); }
+  & .cell.hint-target:not(.hint-color-a, .hint-color-b) { background: var(--hint-target-bg); }
+  & .cell.selected { outline: 2px solid var(--selection); outline-offset: -5px; }
+  & .cell .colored-candidate { color: var(--hint-a-ink); }
+  & .cell.hint-color-b .colored-candidate { color: var(--hint-b-ink); }
+  & .blue { background: var(--selection); }
+}
+[data-theme="night-sky"] .notes { font-weight: 600; }
+
+/* Keep board controls on the same shape as the shared game toolbar. */
+:root .quick-toolbar > button,
+:root .quick-toolbar > .toolbar-menu > summary,
+:root .quick-toolbar .toolbar-dropdown > button,
+#entry-controls .segmented,
+#entry-controls :is(.segmented, .keypad) > button,
+#fullscreen-shortcuts > button,
+:root .workspace aside button,
+:root .camera-actions > button {
+  border-radius: var(--palette-control-radius);
+}
+
+/* Panels use the palette shape with a smaller maximum radius. */
+:root .quick-toolbar,
+:root .quick-toolbar .toolbar-dropdown,
+:root .workspace aside > .card {
+  border-radius: var(--palette-game-panel-radius);
+}
+
+:root .board-panel {
+  --sudoku-board-panel-inset: clamp(10px, 2.5vw, 18px);
+  padding: var(--sudoku-board-panel-inset);
+  padding-block-end: 18px;
+}
+
+.board-panel > #status {
+  margin-block-end: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Shade the board surface with the theme's accent, independently of digit color. */
+[data-theme] .cell {
+  --cell-shade: var(--green);
+  --cell-peer-paper: 83%;
+  --cell-match-paper: 68%;
+}
+[data-theme="tangerine"] .cell {
+  --cell-shade: oklch(from var(--tangerine-orange) 0.59 c h);
+}
+[data-theme="ink"] .cell {
+  --cell-shade: color-mix(in oklab, var(--wash) 52%, black);
+}
+:is([data-theme="night-sky"], [data-theme="obsidian"]) .cell {
+  --cell-shade: color-mix(in srgb, var(--cell-paper) 12%, black);
+  --cell-peer-paper: 74%;
+  --cell-match-paper: 48%;
+}
+[data-theme] .cell:where(:not(.conflict, .wrong-entry, .hint-source, .hint-target, .hint-color-a, .hint-color-b)).peer {
+  background-color: oklch(from color-mix(in oklab, var(--cell-paper) var(--cell-peer-paper), var(--cell-shade)) l calc(c * 1.35) h);
+}
+[data-theme] .cell:where(:not(.conflict, .wrong-entry, .hint-source, .hint-target, .hint-color-a, .hint-color-b)):is(.same, .selected) {
+  background-color: oklch(from color-mix(in oklab, var(--cell-paper) var(--cell-match-paper), var(--cell-shade)) l calc(c * 1.35) h);
+}
+/* Classic uses fixed greens so mobile color calculations cannot shift their hue. */
+html[data-theme="sage"] .cell:where(:not(.conflict, .wrong-entry, .hint-source, .hint-target, .hint-color-a, .hint-color-b)).peer {
+  background-color: #dbe6d5;
+}
+html[data-theme="sage"] .cell:where(:not(.conflict, .wrong-entry, .hint-source, .hint-target, .hint-color-a, .hint-color-b)):is(.same, .selected) {
+  background-color: #bfd2b7;
+}
+[data-theme] .cell:where(:not(.conflict, .wrong-entry, .hint-source, .hint-target, .hint-color-a, .hint-color-b)).selected {
+  box-shadow: inset 0 0 0 3px currentColor;
+}
+[data-theme="contrast"] .cell:where(:not(.conflict, .wrong-entry, .hint-source, .hint-target, .hint-color-a, .hint-color-b)).selected {
+  box-shadow: inset 0 0 0 4px currentColor;
+}

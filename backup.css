@@ -1,0 +1,4 @@
+#backup-summary p,#backup-configuration p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding-block:6px;border-bottom:1px solid var(--line)}
+#preferences-dialog .settings-backup-actions{display:flex;gap:8px;flex-wrap:wrap}
+#preferences-dialog .settings-backup-actions button{flex:1 1 140px;padding:10px;overflow-wrap:anywhere}
+#backup-status:empty,#backup-error:empty{display:none}
